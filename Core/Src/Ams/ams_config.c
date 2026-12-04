@@ -15,9 +15,9 @@ void ams_config_load_defaults(ams_config_t *config)
         return;
     }
     memset(config, 0, sizeof(*config));
-    /* Bench topology: one BQ79616 with twelve cells on VC0-VC12. */
-    config->segment_count = 1U;
-    config->cells_per_segment = 12U;
+    /* Topology is selected in ams_config.h; cells use VC0-VCn per device. */
+    config->segment_count = AMS_STACK_DEVICES;
+    config->cells_per_segment = AMS_CELLS_PER_DEVICE;
     config->temperatures_per_segment = 4U;
     config->current_adc_channel = 0U;
     config->current_sensor_polarity = AMS_CURRENT_POLARITY_NORMAL;

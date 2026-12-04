@@ -184,7 +184,8 @@ static void append_balance(void)
     const uint32_t remaining_s = bq79616_bal_time_seconds(balance->bal_time);
     size_t index;
 
-    append("balance_cell=%u reads=%lu read=%u %s\r\n",
+    append("balance_device=%u cell=%u reads=%lu read=%u %s\r\n",
+        (unsigned)AMS_BALANCE_BENCH_TEST_DEVICE,
         (unsigned)AMS_BALANCE_BENCH_TEST_CELL,
         (unsigned long)snapshot.balance_reads,
         (unsigned)snapshot.balance_read_status,

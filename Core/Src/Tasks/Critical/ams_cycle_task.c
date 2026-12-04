@@ -84,9 +84,11 @@ void ams_afe_bring_up(app_data_t *data)
     }
 #if AMS_BALANCE_BENCH_TEST_CELL != 0U
     if (bringup.status == BQ79600_BRINGUP_OK &&
-        AMS_BALANCE_BENCH_TEST_CELL <= data->config.cells_per_segment) {
+        AMS_BALANCE_BENCH_TEST_CELL <= data->config.cells_per_segment &&
+        AMS_BALANCE_BENCH_TEST_DEVICE <= data->config.segment_count) {
         /* Bench-only timed bleed of one cell; see ams_config.h. */
-        (void)bq79600_start_single_cell_balance(&hspi1, 1U,
+        (void)bq79600_start_single_cell_balance(&hspi1,
+            AMS_BALANCE_BENCH_TEST_DEVICE,
             AMS_BALANCE_BENCH_TEST_CELL, AMS_BALANCE_BENCH_TEST_TIMER,
             &bringup);
     }
@@ -274,7 +276,8 @@ void ams_cycle_task(void *argument)
                 AMS_BALANCE_STATUS_PERIOD_MS) {
             bq79616_balance_status_t balance = {0};
             const bq79600_bringup_status_t read =
-                bq79600_read_balance_status(&hspi1, 1U,
+                bq79600_read_balance_status(&hspi1,
+                    AMS_BALANCE_BENCH_TEST_DEVICE,
                     AMS_BALANCE_BENCH_TEST_CELL, &balance);
 
             last_balance_ms = now_ms;

@@ -13,6 +13,20 @@
 #define AMS_MAX_TEMPERATURES              (AMS_MAX_SEGMENTS * AMS_MAX_TEMPS_PER_SEGMENT)
 #define AMS_SOC_DRIFT_POINT_COUNT          5U
 
+/* Default topology: number of BQ79616s daisy-chained above the BQ79600
+ * (1..AMS_MAX_SEGMENTS) and active cells per BQ79616. Device 1 is the one
+ * wired to the bridge; bring-up auto-addresses the rest upward and fails at
+ * VERIFY_ADDRESSES unless exactly this many answer. */
+#define AMS_STACK_DEVICES                  1U
+#define AMS_CELLS_PER_DEVICE              12U
+
+#if AMS_STACK_DEVICES < 1U || AMS_STACK_DEVICES > AMS_MAX_SEGMENTS
+#error "AMS_STACK_DEVICES must be 1..AMS_MAX_SEGMENTS"
+#endif
+#if AMS_CELLS_PER_DEVICE < 6U || AMS_CELLS_PER_DEVICE > AMS_MAX_CELLS_PER_SEGMENT
+#error "AMS_CELLS_PER_DEVICE must be 6..AMS_MAX_CELLS_PER_SEGMENT"
+#endif
+
 #define AMS_CELL_SOC_EMPTY_MV           3000
 #define AMS_CURRENT_POLARITY_NORMAL         1
 #define AMS_CURRENT_POLARITY_INVERTED      -1
@@ -24,8 +38,8 @@
  * external 12 V interface polarity and shutdown behavior are bench-tested. */
 #define AMS_HARDWARE_OUTPUTS_COMMISSIONED   0U
 
-/* Bench-only: set to 1..cells_per_segment to bleed that cell of segment 1
- * once after bring-up. The current flows through the two CB resistors
+/* Bench-only: set to 1..cells_per_segment to bleed that cell of stack device
+ * AMS_BALANCE_BENCH_TEST_DEVICE (1..segment_count) once after bring-up. The current flows through the two CB resistors
  * (reworked to 100 ohm; the schematic still shows 10 ohm) and the internal
  * FET: about Vcell / 200 ohm, so ~20 mA and ~0.04 W per resistor at 4 V.
  * The BQ79616 timer ends it after AMS_BALANCE_BENCH_TEST_TIMER, a
@@ -33,6 +47,13 @@
  * stop and OTCB are not enabled. 0U disables. While enabled, the balance
  * status and remaining time are read every AMS_BALANCE_STATUS_PERIOD_MS. */
 #define AMS_BALANCE_BENCH_TEST_CELL         0U
+#define AMS_BALANCE_BENCH_TEST_DEVICE       1U
+
+#if AMS_BALANCE_BENCH_TEST_CELL != 0U && \
+    (AMS_BALANCE_BENCH_TEST_DEVICE < 1U || \
+     AMS_BALANCE_BENCH_TEST_DEVICE > AMS_STACK_DEVICES)
+#error "AMS_BALANCE_BENCH_TEST_DEVICE must be 1..AMS_STACK_DEVICES"
+#endif
 #define AMS_BALANCE_BENCH_TEST_TIMER        0x03U
 #define AMS_BALANCE_STATUS_PERIOD_MS        1000U
 

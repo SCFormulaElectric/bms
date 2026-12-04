@@ -5,8 +5,9 @@
 
 #define UART_BROADCAST_STACK_SIZE    (2U * KILOBYTE)
 #define UART_BROADCAST_PERIOD_MS     1000U
-/* A full 8 x 12 cell report is about 2.3 KB, roughly 200 ms at 115200. */
-#define UART_BROADCAST_BUFFER_BYTES  3072U
+/* A full 8 x 12 cell report with 32 GPIOs and the bench balance block is
+ * about 3 KB, roughly 260 ms at 115200. */
+#define UART_BROADCAST_BUFFER_BYTES  4096U
 #define UART_BROADCAST_TX_TIMEOUT_MS 1000U
 
 /* Periodically prints AFE bring-up/runtime status, AMS state and every
